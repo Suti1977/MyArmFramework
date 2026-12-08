@@ -61,6 +61,11 @@ typedef struct
     //Konzolt futtato taszk neve
   #endif
 
+    // A konzol sajat, opcionalis parancselozmeny taroloja.
+    char* historyBuffer;
+    // A parancselozmeny tarolo merete bajtban. Nulla erteknel ki van kapcsolva.
+    uint32_t historyBufferSize;
+
 } MyConsole_Config_t;
 //------------------------------------------------------------------------------
 //MyConsole valtozoi
