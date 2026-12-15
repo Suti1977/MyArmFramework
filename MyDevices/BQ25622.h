@@ -337,13 +337,20 @@ status_t BQ25622_getIBAT_reg(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getVBUSV_reg(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getBATV_reg(BQ25622_t* dev, uint16_t* value);
 
+// Akkumulatoraram lekerdezese
+// Milliampert ad vissza. Ervenytelen mintanal kStatus_OutOfRange-et ad,
+// es a kimeneti erteket valtozatlanul hagyja.
 status_t BQ25622_getIBAT(BQ25622_t* dev, int16_t* value);
+
 status_t BQ25622_getVBUSV(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getBATV(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getIBUS(BQ25622_t* dev, int16_t* value);
 status_t BQ25622_getVPMID(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getVSYS(BQ25622_t* dev, uint16_t* value);
 status_t BQ25622_getTS(BQ25622_t* dev, float* value);
+
+// A chip homersekletenek lekerdezese
+// Celsius-fokba valtja a 12 bites, kettes komplemensu ADC-erteket.
 status_t BQ25622_getTDIE(BQ25622_t* dev, float* value);
 
 

@@ -38,6 +38,8 @@ status_t MyConsole_init(MyConsole_t* console, const MyConsole_Config_t* cfg)
     MyCmdLine_Config_t cmdLineCfg;
     cmdLineCfg.lineBuffer = cfg->lineBuffer;
     cmdLineCfg.lineBufferSize=cfg->lineBufferSize;
+    cmdLineCfg.historyBuffer = cfg->historyBuffer;
+    cmdLineCfg.historyBufferSize = cfg->historyBufferSize;
     cmdLineCfg.putCharFunc  =MyConsole_cmdLine_putChar_cb;
     cmdLineCfg.putStringFunc=MyConsole_cmdLine_putString_cb;
     cmdLineCfg.promptString=DEFAULT_CONSOLE_PROMPT_STRING;

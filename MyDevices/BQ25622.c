@@ -901,15 +901,25 @@ status_t BQ25622_getVBUS_FAULT(BQ25622_t* dev, bool* value)
                           value);
 }
 //------------------------------------------------------------------------------
+// Akkumulatoraram lekerdezese
+// Milliampert ad vissza. Ervenytelen mintanal kStatus_OutOfRange-et ad,
+// es a kimeneti erteket valtozatlanul hagyja.
 status_t BQ25622_getIBAT(BQ25622_t* dev, int16_t* value)
 {
     status_t status;
 
     uint16_t raw = 0;
+    // A ket regiszterbajtot egy I2C muvelettel olvassuk ki.
     status = BQ25622_read2(dev, BQ25622_REG_IBAT_ADC_LSB, &raw);
     if (status) return status;
 
-    raw &= 0xfffc;
+    // A felbeszakadt ADC-merest a chip a 0x8000 kodon jelzi.
+    raw &= 0xfffcU;
+    if (raw == 0x8000U)
+    {
+        return kStatus_OutOfRange;
+    }
+
     *value = (int16_t)raw;
 
     return kStatus_Success;
@@ -990,16 +1000,25 @@ status_t BQ25622_getTS(BQ25622_t* dev, float* value)
     return kStatus_Success;
 }
 //------------------------------------------------------------------------------
+// A chip homersekletenek lekerdezese
+// Celsius-fokba valtja a 12 bites, kettes komplemensu ADC-erteket.
 status_t BQ25622_getTDIE(BQ25622_t* dev, float* value)
 {
     uint16_t raw = 0;
     status_t status;
 
+    // A meres ket regiszterbajtjat egy I2C muvelettel olvassuk ki.
     status = BQ25622_read2(dev, BQ25622_REG_TDIE_ADC_LSB, &raw);
     if (status) return status;
 
-    raw &= 0x0fff;
-    *value = ((int16_t)raw) * 0.5f;
+    // A 11. bit az elojel. Negativ kodnal kivonjuk a 12 bites moduluszt.
+    int32_t sample = raw & 0x0fffU;
+    if (sample >= 0x0800)
+    {
+        sample -= 0x1000;
+    }
+
+    *value = sample * 0.5f;
     return kStatus_Success;
 }
 //------------------------------------------------------------------------------
