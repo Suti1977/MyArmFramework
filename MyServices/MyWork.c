@@ -151,10 +151,6 @@ static void MyWork_task(void* argument)
         for (;;)
         {
             MyWork_t* work;
-            uint64_t now;
-
-            // Aktualis ido lekerdezese
-            // now = xTaskGetTickCount();
 
             // Soron kovetkezo work kivetel a listabol
             taskENTER_CRITICAL();
@@ -167,9 +163,9 @@ static void MyWork_task(void* argument)
                 break;
             }
 
-            // ?? Ido lekeres lehet, hogy ide kellene ??
-            // De akkor a kritikus kapu sokaig van fogva.
-            now = xTaskGetTickCount();
+            // A hatarido es az aktualis ido ugyanabbol a 64 bites monoton
+            // szamlalobol szarmazik, igy a FreeRTOS tick atfordulasa nem szamit.
+            uint64_t now = MyRTOS_getTick();
 
             if (now < work->expiry)
             {
