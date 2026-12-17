@@ -221,14 +221,14 @@ static void MyWork_task(void* argument)
             uint64_t now = MyRTOS_getTick();
             MyWork_t* work = workQueue->head;
 
-            if (now <= work->expiry)
+            if (now >= work->expiry)
             {
-                // Letelt az ido. Nem fog varni!
+                // Az esedekes munkat varakozas nelkul vesszuk ki a sorbol.
                 waitTime = 0;
             }
             else
             {
-                // Delta szamitas
+                // A hataridoig alszunk, ha kozben nem erkezik uj munka.
                 waitTime = work->expiry - now;
             }
         }
